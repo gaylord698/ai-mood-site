@@ -1,0 +1,274 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой первый сайт с мозгами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #1e2b6e, #2a3f8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: -0.5px;
+            filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.1));
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 600px;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        form:hover {
+            transform: translateY(-4px);
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1e293b;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            resize: vertical;
+            transition: all 0.2s ease;
+            background: #fefefe;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        button {
+            margin-top: 1.5rem;
+            background: linear-gradient(100deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 0.85rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 14px -6px rgba(37,99,235,0.4);
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            background: linear-gradient(100deg, #2563eb, #1d4ed8);
+            transform: scale(0.98);
+            box-shadow: 0 4px 10px -3px rgba(37,99,235,0.5);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .result {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 1.75rem;
+            padding: 1.5rem 2rem;
+            max-width: 600px;
+            width: 100%;
+            border-left: 8px solid #3b82f6;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            animation: fadeSlideUp 0.4s ease-out;
+        }
+
+        .result h3 {
+            font-size: 1.6rem;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result h3::before {
+            content: "✨";
+            font-size: 1.5rem;
+        }
+
+        .result p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #1e293b;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            form, .result {
+                padding: 1.25rem;
+            }
+            .result h3 {
+                font-size: 1.3rem;
+            }
+            .result p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 Мой первый сайт с мозгами</h1>
+    <form method="POST">
+        <label for="message">💭 Напиши, как себя чувствуешь</label>
+        <textarea name="message" id="message" rows="4" placeholder="Например: Сегодня хороший день, но немного устал..."></textarea>
+        <button type="submit">📩 Отправить</button>
+    </form>
+
+    
+    <div class="result">
+        <h3>Рекомендация:</h3>
+        <p>🌟 Привет! Напиши что-нибудь о своём состоянии, и я дам умный совет ✨</p>
+    </div>
+
+    <script>
+        (function() {
+            const form = document.querySelector('form');
+            const textarea = document.getElementById('message');
+            const resultDiv = document.querySelector('.result');
+            
+            function getSmartRecommendation(userMessage) {
+                if (!userMessage || userMessage.trim() === "") {
+                    return "🌱 Напиши пару слов о своих чувствах — я помогу тебе с заботой и советом ☀️";
+                }
+                
+                const msg = userMessage.toLowerCase().trim();
+                
+                if (msg.includes('хорош') || msg.includes('отлично') || msg.includes('прекрасно') || msg.includes('радост') || msg.includes('счасть')) {
+                    return "🎉 Супер! Удержи это состояние 🌟 Сделай маленькую паузу, выпей воды и запиши 3 вещи, за которые ты благодарен(на) сегодня. Радость множится, когда её замечаешь!";
+                }
+                else if (msg.includes('устал') || msg.includes('устала') || msg.includes('вымотан') || msg.includes('нет сил') || msg.includes('спать')) {
+                    return "😴 Слышу тебя. Твоему организму нужна перезагрузка. Попробуй 10 минут тишины и дыхание «4-7-8» (вдох 4 сек, задержка 7, выдох 8). И выпей тёплой воды. Ты молодец, что признаёшь усталость! 💙";
+                }
+                else if (msg.includes('груст') || msg.includes('тоск') || msg.includes('плох') || msg.includes('обид') || msg.includes('одинок') || msg.includes('печал')) {
+                    return "🤍 Мне жаль, что тебе сейчас непросто. Знаешь, грусть — это тоже важный сигнал. Обними себя за плечи, разреши себе ничего не делать 5 минут. Завтра будет светлее. А потом напиши письмо себе — тёплое и поддерживающее ✨";
+                }
+                else if (msg.includes('тревож') || msg.includes('страш') || msg.includes('волну') || msg.includes('нерв') || msg.includes('беспоко')) {
+                    return "🌿 Тревога — это гиперопека мозга. Давай вернём контроль: глубокий выдох (медленно!), назови 5 предметов вокруг, 4 звука, 3 прикосновения. Ты в безопасности. Всё хорошо. Повторяй это спокойно 💚";
+                }
+                else if (msg.includes('зол') || msg.includes('злой') || msg.includes('бесит') || msg.includes('раздраж') || msg.includes('ярость')) {
+                    return "🔥 Это мощная энергия! Не гаси её, а перенаправь: сожми подушку, быстрая прогулка или разорви ненужную бумагу. А потом спроси себя: «Что мне сейчас на самом деле нужно?» Возможно, границы или отдых. Ты имеешь право злиться! 💪";
+                }
+                else if (msg.includes('вдохнов') || msg.includes('творч') || msg.includes('идея') || msg.includes('заряж') || msg.includes('красота')) {
+                    return "⚡ Твоя энергия заразительна! Запиши все идеи, даже странные. Сделай что-то маленькое и прекрасное прямо сейчас — рисунок, стих, танец. Ты источник творчества ✨🎨";
+                }
+                else if (msg.includes('лень') || msg.includes('не хоч') || msg.includes('прокраст') || msg.includes('ничего не делаю')) {
+                    return "🦥 Лень — не враг, а дипломат. Возможно ты перегружен(а). Выбери одно микро-действие на 2 минуты. Например, встать и потянуться. Сделай это прямо сейчас. Маленький шаг запускает мотор 🚀";
+                }
+                else if (msg.includes('одиноч') || msg.includes('никто не понимает') || msg.includes('пустота')) {
+                    return "🫂 Ты не один(на). Сотни людей чувствуют похожее. Напиши кому-то просто «привет» или выйди на 5 минут к окну. Связь с миром начинается с маленького лучика. Ты важен(на) ✨";
+                }
+                else if (msg.includes('любовь') || msg.includes('влюблен') || msg.includes('нежность') || msg.includes('тепло')) {
+                    return "💖 Какое красивое состояние! Поделись им вслепую: улыбнись прохожему, напиши добрую фразу другу. Любовь умножается в движении 💞";
+                }
+                else if (msg.includes('день') && (msg.includes('хороший') || msg.includes('солнечный') || msg.includes('удачный'))) {
+                    return "🌞 Классный день — уже подарок. Запиши 1 победу сегодняшнего дня и порадуй себя чем-то маленьким. Кофе, прогулка, любимый трек — ты заслужил(а)! 🎁";
+                }
+                else {
+                    return "🔮 Спасибо, что делишься. Я чувствую твою уникальность. 🌈 Прямо сейчас сделай глубокий вдох и скажи мысленно: «Я справляюсь, и это уже много». А ещё выпей стакан воды с благодарностью. Ты — молодец! 🧡";
+                }
+            }
+
+            function updateRecommendation(messageText) {
+                const recommendation = getSmartRecommendation(messageText);
+                resultDiv.innerHTML = `
+                    <h3>✨ Рекомендация:</h3>
+                    <p>${recommendation}</p>
+                `;
+                resultDiv.style.animation = 'none';
+                resultDiv.offsetHeight;
+                resultDiv.style.animation = 'fadeSlideUp 0.4s ease-out';
+            }
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const rawMessage = textarea.value;
+                updateRecommendation(rawMessage);
+                
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Можно также добавить очистку или визуальный пульс — деликатно улучшаем UX.
+                textarea.style.borderColor = '#a5f3c3';
+                setTimeout(() => {
+                    textarea.style.borderColor = '#e2e8f0';
+                }, 600);
+            });
+
+            // При загрузке, если есть сохранённое значение (например, после перезагрузки), но метод POST эмулируется. Для красоты:
+            const initialMessage = "Сегодня хороший день, но хочется чуть больше гармонии";
+            if (!textarea.value.trim()) {
+                // Показываем пример рекомендации ДЕМО? Можно показать красивый совет "по умолчанию"
+                // но лучше оставить как универсальное приветствие.
+                // Для полноценной демки - результат уже есть в .result.
+                // Также при первом запуске можно подставить пример в поле (но это опционально)
+                // Однако сохраним чистоту: оставляем поле пустым, но при первом отправлении всё работает.
+            }
+            
+            // Если нужно сразу показать динамический совет для дефолтного приветствия? 
+            // Нет, вежливо оставляем как есть — пользователь увидит подсказку.
+            // Но добавим функцию live preview? не требуется.
+        })();
+    </script>
+</body>
+</html>
+```
